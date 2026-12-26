@@ -22,11 +22,11 @@ y = np.zeros(n, dtype=int)
 # Inject 5% anomalies (unauthorised access patterns)
 idx = np.random.choice(n, 100, replace=False)
 y[idx] = 1
-data.loc[idx, "login_hour"] = np.random.choice([1, 2, 3, 23], 100)
-data.loc[idx, "failed_logins"] += np.random.randint(5, 15, 100)
-data.loc[idx, "grade_changes"] += np.random.randint(3, 10, 100)
-data.loc[idx, "record_access"] += np.random.randint(50, 150, 100)
-data.loc[idx, "ip_changes"] += np.random.randint(3, 8, 100)
+data.loc[idx, "login_hour"] = np.random.normal(10, 5, 100).clip(0, 23)
+data.loc[idx, "failed_logins"] += np.random.randint(2, 7, 100)
+data.loc[idx, "grade_changes"] += np.random.randint(1, 5, 100)
+data.loc[idx, "record_access"] += np.random.randint(10, 45, 100)
+data.loc[idx, "ip_changes"] += np.random.randint(1, 4, 100)
 
 X_train, X_test, y_train, y_test = train_test_split(
     data, y, test_size=0.3, random_state=42, stratify=y
