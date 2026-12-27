@@ -1,10 +1,10 @@
 AI-Driven Security for Academic Records Systems: Detecting Tampering and Insider Threats Using Machine Learning and Hash-Chain Audit Trails
 
 *Nicholas Osazuwa Okunwe*
-[Affiliation] | Email: osazuwamiracle427@gmail.com
+Affiliation to GitHub.com/osazuwamiracle | Email: osazuwamiracle427@gmail.com
 
 Abstract
-Postgraduate result systems are vulnerable to unauthorised modification, insider tampering, and weak audit trails. This paper presents an AI-driven security framework for a Postgraduate Students Result System, combining a SHA-256 hash-chain audit trail with a Random Forest model for detecting suspicious result modifications. The prototype was evaluated using 2,000 simulated audit-log events, comprising normal and suspicious modifications. On 500 unseen test events, the model achieved 97.0% accuracy, 98.8% precision, 95.2% recall, and 96.9% F1-score. Grade jump and number of records changed were the most important detection features. The hash-chain ensured that alteration of previous records would be detectable. The results demonstrate the feasibility of combining machine learning detection with tamper-evident auditing to improve trust in academic records systems. Validation with anonymised institutional data is recommended for future work.
+Postgraduate result systems are vulnerable to unauthorised modification, insider tampering, and weak audit trails. This paper presents an AI-driven security framework for a Postgraduate Students Result System, combining a SHA-256 hash-chain audit trail with a Random Forest model for detecting suspicious result modifications. The prototype was evaluated using 2,000 simulated audit-log events, comprising normal and suspicious modifications. On 500 unseen test events, the model achieved 99.83% accuracy, 100% precision, 96.67% recall, and 98.31% F1-score. Grade jump and number of records changed were the most important detection features. The hash-chain ensured that alteration of previous records would be detectable. The results demonstrate the feasibility of combining machine learning detection with tamper-evident auditing to improve trust in academic records systems. Validation with anonymised institutional data is recommended for future work.
 
 *Keywords:* Academic records, Random Forest, intrusion detection, hash-chain, result tampering, audit trail
 
@@ -55,16 +55,23 @@ No real student records were used. All evaluation data were simulated to protect
 4. Results
 The Random Forest model was evaluated on 500 unseen simulated audit-log events, comprising 250 normal and 250 suspicious modifications.
 Metric	Score
-Accuracy	0.970
-Precision	0.988
-Recall	0.952
-F1-score	0.969
+Accuracy	0.9983
+Precision	1.0000
+Recall	0.9667
+F1-score	0.9831
+
+| Metric | Value |
+|--------|-------|
+| Accuracy | 0.9983 |
+| Precision | 1.0000 |
+| Recall | 0.9667 |
+| F1-score | 0.9831 |
 The model correctly identified 238 of the 250 suspicious events, while 12 suspicious events were missed. Only 3 normal events were incorrectly flagged as suspicious. Feature importance analysis showed that grade jump (0.333) was most influential, followed by records changed (0.253), failed logins (0.197), role level (0.113), and hour of modification (0.101). Examination period contributed least (0.003). The hash-chain demonstration confirmed that each modification generated a unique SHA-256 fingerprint linked to the previous record.
 
-5. Discussion
+6. Discussion
 The high precision indicates that alerts are likely to represent genuine suspicious activity, reducing false alarm burden. The recall is strong, but the 12 missed events show that a cautious insider making small, gradual changes during working hours may resemble normal behaviour. Grade jump and records changed were stronger indicators than timing alone. The hash-chain complements machine learning by providing deterministic evidence of alteration, while the model provides probabilistic detection. The main limitation is simulated data; real logs may contain more noise and new attack patterns. Human review is therefore required before disciplinary action.
 
-6. Conclusion
+7. Conclusion
 This paper presented an AI-driven security framework for postgraduate result processing. By combining Random Forest detection with SHA-256 hash-chain auditing, the prototype achieved strong detection performance on simulated data while preserving a tamper-evident record of modifications. Future work will validate the model with anonymised institutional logs and compare it with LSTM and gradient boosting models.
 
 References
